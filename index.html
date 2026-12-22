@@ -350,22 +350,14 @@
       var link = target && target.closest('a[data-amazon-cta]');
       if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
-      event.preventDefault();
-      var destination = link.href;
       var position = link.getAttribute('data-amazon-cta');
-      var destinationTab = window.open('about:blank', '_blank');
-
-      window.setTimeout(function () {
-        if (window.fbq) window.fbq('trackCustom', 'AmazonClick', { position: position });
-        if (destinationTab && !destinationTab.closed) {
-          destinationTab.location.replace(destination);
-        } else {
-          window.location.assign(destination);
-        }
-      }, 500);
+      if (typeof window.fbq === 'function') {
+        window.fbq('trackCustom', 'AmazonClick', { position: position });
+      }
     }, true);
   </script>
 </body>
 </html>
+
 
 
