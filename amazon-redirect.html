@@ -10,7 +10,8 @@
     html, body { min-height: 100%; margin: 0; background: #1d1109; }
   </style>
   <script>
-    var clickedAt = Number(new URLSearchParams(window.location.search).get('clicked'));
+    var clickedValue = new URLSearchParams(window.location.search).get('clicked');
+    var clickedAt = clickedValue === null ? NaN : Number(clickedValue);
     var redirectDelay = Number.isFinite(clickedAt) ? Math.max(0, 500 - (Date.now() - clickedAt)) : 500;
 
     window.setTimeout(function () {
@@ -20,4 +21,5 @@
 </head>
 <body></body>
 </html>
+
 
