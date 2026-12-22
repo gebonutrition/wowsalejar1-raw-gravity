@@ -351,19 +351,9 @@
       if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
       var position = link.getAttribute('data-amazon-cta');
-      var destination = link.href;
       if (typeof window.fbq === 'function') {
         window.fbq('trackCustom', 'AmazonClick', { position: position });
       }
-
-      var destinationTab = window.open('about:blank', '_blank');
-      if (!destinationTab) return;
-
-      event.preventDefault();
-      destinationTab.opener = null;
-      window.setTimeout(function () {
-        if (!destinationTab.closed) destinationTab.location.replace(destination);
-      }, 500);
     }, true);
   </script>
 </body>
