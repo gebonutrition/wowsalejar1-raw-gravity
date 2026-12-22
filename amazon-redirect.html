@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1d1109">
+  <title>Opening Amazon</title>
+  <style>
+    html, body { min-height: 100%; margin: 0; background: #1d1109; }
+  </style>
+  <script>
+    var clickedAt = Number(new URLSearchParams(window.location.search).get('clicked'));
+    var redirectDelay = Number.isFinite(clickedAt) ? Math.max(0, 500 - (Date.now() - clickedAt)) : 500;
+
+    window.setTimeout(function () {
+      window.location.replace('https://www.amazon.com/dp/B0HCVKHTQ9');
+    }, redirectDelay);
+  </script>
+</head>
+<body></body>
+</html>
+
