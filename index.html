@@ -66,6 +66,7 @@
       background: repeating-conic-gradient(from -2deg, rgba(255, 246, 145, .72) 0deg 9deg, transparent 9deg 20deg);
       mask-image: radial-gradient(circle, #000 0 42%, transparent 72%);
       opacity: .88;
+      animation: hero-sun 48s linear infinite;
     }
     .hero::after {
       position: absolute;
@@ -156,6 +157,8 @@
     }
     .hero-callout span { font-size: .55em; }
     .buy-button {
+      position: relative;
+      z-index: 4;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -169,6 +172,8 @@
       background: var(--white);
       box-shadow: 0 7px 0 #a32c05, 0 16px 30px rgba(93, 22, 0, .3);
       color: var(--ink);
+      cursor: pointer;
+      pointer-events: auto;
       text-decoration: none;
       transition: transform .12s ease, box-shadow .12s ease;
     }
@@ -183,7 +188,8 @@
     .ticker__track { display: flex; width: max-content; animation: ticker 36s linear infinite; }
     .ticker__group { display: flex; align-items: center; gap: 19px; padding-right: 19px; font-size: 11px; font-weight: 800; letter-spacing: 2.8px; }
     .ticker__dot { color: #ff9a3c; }
-    @keyframes ticker { to { transform: translateX(-50%); } }
+    @keyframes hero-sun { to { transform: translate(-50%, -50%) rotate(360deg); } }
+    @keyframes ticker { to { transform: translateX(-44.444444%); } }
     .section { padding: 36px 22px; }
     .section-inner { max-width: 1120px; margin: 0 auto; }
     .section--cream { background: var(--cream); }
@@ -191,6 +197,8 @@
     .eyebrow { margin-bottom: 10px; color: var(--red); font-size: 11px; font-weight: 800; letter-spacing: 2.5px; }
     .section--dark .eyebrow { color: #ff7a18; }
     .section-title { margin-bottom: 0; color: var(--ink); font: 400 clamp(36px, 9.5vw, 54px)/.98 Anton, Impact, sans-serif; letter-spacing: .3px; text-transform: uppercase; }
+    .intro-title { font-size: clamp(26px, 7vw, 42px); }
+    .intro-title__line { display: inline-block; white-space: nowrap; }
     .section--dark .section-title { color: var(--yellow); }
     .section-copy { max-width: 670px; margin: 14px 0 0; color: #2a180c; font-size: 16px; font-weight: 500; line-height: 1.65; text-wrap: pretty; }
     .section--dark .section-copy { color: #f2e9dc; }
@@ -240,8 +248,9 @@
       .buy-button { min-height: 68px; }
       .section { padding: 64px 36px; }
       .section-title { font-size: clamp(48px, 5vw, 66px); }
-      .intro-layout, .mane-layout, .jar-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 44px; }
-      .intro-media, .jar-media, .mane-media { margin-top: 0; }
+      .intro-title { font-size: clamp(34px, 4.2vw, 48px); }
+      .mane-layout, .jar-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 44px; }
+      .jar-media, .mane-media { margin-top: 0; }
       .intro-media { max-height: 580px; }
       .ingredients-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 30px; }
       .ingredient-card__name { min-height: 58px; font-size: 14px; }
@@ -251,6 +260,11 @@
       .final-cta { padding: 64px 36px; }
       .footer { padding-bottom: 110px; }
       .sticky-buy__inner { padding-right: 36px; padding-left: 36px; }
+    }
+    @media (min-width: 1000px) {
+      .intro-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 44px; }
+      .intro-media { margin-top: 0; }
+      .intro-title { font-size: clamp(34px, 4vw, 48px); }
     }
     @media (min-width: 1100px) {
       .page { max-width: 1600px; box-shadow: 0 25px 80px rgba(0, 0, 0, .45); }
@@ -262,6 +276,7 @@
       .hero-callout { font-size: 54px; }
       .section { padding: 82px 58px; }
       .section-title { font-size: 66px; }
+      .section-inner .intro-title { font-size: 40px; }
       .final-cta { padding-top: 80px; padding-bottom: 84px; }
       .final-cta .section-title { font-size: 70px; }
       .sticky-buy__inner { padding-right: 58px; padding-left: 58px; }
@@ -295,10 +310,17 @@
     <div class="ticker" aria-hidden="true"><div class="ticker__track">
       <div class="ticker__group"><span>RAW GRAVITY</span><span class="ticker__dot">•</span><span>CREATINE</span><span class="ticker__dot">•</span><span>LION'S MANE</span><span class="ticker__dot">•</span><span>AMINO ACIDS</span><span class="ticker__dot">•</span></div>
       <div class="ticker__group"><span>RAW GRAVITY</span><span class="ticker__dot">•</span><span>CREATINE</span><span class="ticker__dot">•</span><span>LION'S MANE</span><span class="ticker__dot">•</span><span>AMINO ACIDS</span><span class="ticker__dot">•</span></div>
+      <div class="ticker__group"><span>RAW GRAVITY</span><span class="ticker__dot">•</span><span>CREATINE</span><span class="ticker__dot">•</span><span>LION'S MANE</span><span class="ticker__dot">•</span><span>AMINO ACIDS</span><span class="ticker__dot">•</span></div>
+      <div class="ticker__group"><span>RAW GRAVITY</span><span class="ticker__dot">•</span><span>CREATINE</span><span class="ticker__dot">•</span><span>LION'S MANE</span><span class="ticker__dot">•</span><span>AMINO ACIDS</span><span class="ticker__dot">•</span></div>
+      <div class="ticker__group"><span>RAW GRAVITY</span><span class="ticker__dot">•</span><span>CREATINE</span><span class="ticker__dot">•</span><span>LION'S MANE</span><span class="ticker__dot">•</span><span>AMINO ACIDS</span><span class="ticker__dot">•</span></div>
+      <div class="ticker__group"><span>RAW GRAVITY</span><span class="ticker__dot">•</span><span>CREATINE</span><span class="ticker__dot">•</span><span>LION'S MANE</span><span class="ticker__dot">•</span><span>AMINO ACIDS</span><span class="ticker__dot">•</span></div>
+      <div class="ticker__group"><span>RAW GRAVITY</span><span class="ticker__dot">•</span><span>CREATINE</span><span class="ticker__dot">•</span><span>LION'S MANE</span><span class="ticker__dot">•</span><span>AMINO ACIDS</span><span class="ticker__dot">•</span></div>
+      <div class="ticker__group"><span>RAW GRAVITY</span><span class="ticker__dot">•</span><span>CREATINE</span><span class="ticker__dot">•</span><span>LION'S MANE</span><span class="ticker__dot">•</span><span>AMINO ACIDS</span><span class="ticker__dot">•</span></div>
+      <div class="ticker__group"><span>RAW GRAVITY</span><span class="ticker__dot">•</span><span>CREATINE</span><span class="ticker__dot">•</span><span>LION'S MANE</span><span class="ticker__dot">•</span><span>AMINO ACIDS</span><span class="ticker__dot">•</span></div>
     </div></div>
     <section class="section section--cream">
       <div class="section-inner intro-layout">
-        <div><div class="eyebrow">COFFEE, WITH A TWIST</div><h2 class="section-title">YOUR MUG JUST GOT WEIRD.<br>IN A GOOD WAY.</h2><p class="section-copy">Raw coffee+ is low-caffeine arabica loaded with the ingredients you might otherwise buy separately: creatine, Lion's Mane, amino acids and adaptogens. One scoop, one cup, zero extra steps.</p></div>
+        <div><div class="eyebrow">COFFEE, WITH A TWIST</div><h2 class="section-title intro-title"><span class="intro-title__line">YOUR MUG JUST GOT WEIRD.</span><br>IN A GOOD WAY.</h2><p class="section-copy">Raw coffee+ is low-caffeine arabica loaded with the ingredients you might otherwise buy separately: creatine, Lion's Mane, amino acids and adaptogens. One scoop, one cup, zero extra steps.</p></div>
         <div class="intro-media"><img src="images/iced-coffee.webp" alt="Iced coffee with creamy foam and coffee beans" loading="lazy"></div>
       </div>
     </section>
@@ -313,7 +335,7 @@
       </div>
     </section>
     <section class="section section--orange">
-      <div class="section-inner mane-layout"><div><div class="eyebrow">THE HEADLINER</div><h2 class="section-title" style="color:#fff">LION'S MANE 10:1.</h2><p class="section-copy" style="color:#fff">A 10:1 extract paired with low-caffeine arabica, amino acids, creatine and adaptogens. The full ingredient amounts are listed on the jar.</p></div><div class="mane-media"><img src="images/lions-mane.webp" alt="Lion's Mane mushroom with coffee beans" loading="lazy"></div></div>
+      <div class="section-inner mane-layout"><div><div class="eyebrow">THE HEADLINER</div><h2 class="section-title" style="color:#fff">LION'S MANE 10:1.</h2><p class="section-copy" style="color:#fff">A proper 10:1 extract — not mushroom-flavoured filler. It rides along with low-caffeine arabica, so you get the ritual of coffee without the 3 p.m. crash-landing.</p></div><div class="mane-media"><img src="images/lions-mane.webp" alt="Lion's Mane mushroom with coffee beans" loading="lazy"></div></div>
     </section>
     <section class="section section--cream">
       <div class="section-inner jar-layout"><div><div class="eyebrow">THE JAR</div><h2 class="section-title">REAL COFFEE.<br>REAL FORMULA.</h2><p class="section-copy">210 g / 7.4 oz of Raw coffee+: low-caffeine arabica and nootropics in one jar. Vegan friendly, pure and functional.</p></div><div class="jar-media"><img src="images/man-with-pack.webp" alt="Customer holding a Raw Gravity coffee pack" loading="lazy"></div></div>
@@ -323,24 +345,27 @@
   </main>
   <div class="sticky-buy"><div class="sticky-buy__inner"><div class="sticky-buy__brand"><strong>RAW COFFEE+</strong><span>by Raw Gravity</span></div><a class="buy-button buy-button--sticky" data-amazon-cta="sticky" href="https://www.amazon.com/dp/B0HCVKHTQ9" target="_blank" rel="noopener noreferrer" aria-label="Buy Raw coffee+ on Amazon"><span class="buy-button__word">BUY ON</span><span class="buy-button__amazon">amazon<span class="buy-button__underline"></span></span><span class="buy-button__arrow" aria-hidden="true">›</span></a></div></div>
   <script>
-    document.querySelectorAll('[data-amazon-cta]').forEach(function (link) {
-      link.addEventListener('click', function (event) {
-        event.preventDefault();
-        var destination = link.href;
-        var position = link.getAttribute('data-amazon-cta');
-        var destinationTab = window.open('about:blank', '_blank');
+    document.addEventListener('click', function (event) {
+      var target = event.target.nodeType === 1 ? event.target : event.target.parentElement;
+      var link = target && target.closest('a[data-amazon-cta]');
+      if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
-        window.setTimeout(function () {
-          if (window.fbq) window.fbq('trackCustom', 'AmazonClick', { position: position });
-          if (destinationTab) {
-            destinationTab.location.href = destination;
-          } else {
-            window.open(destination, '_blank', 'noopener,noreferrer');
-          }
-        }, 500);
-      });
-    });
+      event.preventDefault();
+      var destination = link.href;
+      var position = link.getAttribute('data-amazon-cta');
+      var destinationTab = window.open('about:blank', '_blank');
+
+      window.setTimeout(function () {
+        if (window.fbq) window.fbq('trackCustom', 'AmazonClick', { position: position });
+        if (destinationTab && !destinationTab.closed) {
+          destinationTab.location.replace(destination);
+        } else {
+          window.location.assign(destination);
+        }
+      }, 500);
+    }, true);
   </script>
 </body>
 </html>
+
 
